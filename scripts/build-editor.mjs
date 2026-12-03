@@ -1,0 +1,30 @@
+import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { zip, verifyZip } from './lib-zip.mjs';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const version = '0.1.0', widgetVersion = '0.4.1';
+const folder = resolve(root, `packages/thrive-widget-editor-${version}`);
+const hosted = resolve(root, `docs/editor/${version}`);
+for (const dir of [folder, hosted]) {
+  await mkdir(`${dir}/editor`, { recursive:true }); await mkdir(`${dir}/assets/widgets`, { recursive:true });
+  for (const name of ['companion.js','companion.css','activate.js']) await copyFile(resolve(root, `src/editor/${name}`), `${dir}/editor/${name}`);
+  for (const name of ['loader.js','widgets/accordion.js','widgets/accordion.css','widgets/resources.js','widgets/resources.css']) await copyFile(resolve(root, `dist/${widgetVersion}/${name}`), `${dir}/assets/${name}`);
+}
+await writeFile(`${folder}/manifest.json`, JSON.stringify({ manifest_version:3, name:'Thrive Widget Preview', version, description:'Preview editable Thrive HTML widgets inside Page Designer.', permissions:['activeTab','scripting'], action:{default_title:'Enable Thrive Widget Preview'}, background:{service_worker:'editor/activate.js'}, web_accessible_resources:[{resources:['editor/companion.css','assets/loader.js','assets/widgets/*.js','assets/widgets/*.css'],matches:['https://*/*']}] }, null,2)+'\n');
+const files = ['editor/companion.js','editor/companion.css','editor/activate.js','assets/loader.js','assets/widgets/accordion.js','assets/widgets/accordion.css','assets/widgets/resources.js','assets/widgets/resources.css'];
+const manifest = { editorVersion:version, widgetVersion, files:{} };
+for(const name of files) manifest.files[name]=createHash('sha256').update(await readFile(`${folder}/${name}`)).digest('hex');
+await writeFile(`${folder}/asset-manifest.json`, JSON.stringify(manifest,null,2)+'\n');
+await writeFile(`${hosted}/asset-manifest.json`, JSON.stringify(manifest,null,2)+'\n');
+await copyFile(resolve(root, 'src/editor/demo.html'), `${hosted}/index.html`);
+await copyFile(resolve(root, 'src/editor/author.html'), `${hosted}/author.html`);
+await writeFile(`${hosted}/editor/blank.html`, '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Widget preview</title></head><body></body></html>\n');
+await copyFile(resolve(root, 'docs/EDITOR-COMPANION.md'), `${folder}/README.md`);
+const archiveFiles = new Map();
+for (const name of [...files, 'manifest.json', 'asset-manifest.json', 'README.md']) archiveFiles.set(name, await readFile(`${folder}/${name}`));
+const archive = zip(archiveFiles, `thrive-widget-editor-${version}`);
+verifyZip(archive, archiveFiles, `thrive-widget-editor-${version}`, false);
+for (const dir of [resolve(root, 'packages'), hosted]) await writeFile(`${dir}/thrive-widget-editor-${version}.zip`, archive);
+console.log(`Built ${folder} and ${hosted}`);

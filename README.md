@@ -11,3 +11,5 @@ GitHub Pages publishes from the `main` branch's `/docs` folder. Each release dir
 Read [installation and component authoring](docs/INSTALLATION.md), replacing its example hosting URL with the current shared loader above. Run `npm ci`, `npm test`, `npm run build`, `npm run package` and `npm run verify:package`. Runtime archives and the skill archive are written to `packages/`. The skill templates live in `skills/thrive-widget-builder/`.
 
 The resource library needs a real Thrive tenant/session for live data. The local example demonstrates accordion enhancement. Hosting and deployment are separate from building this project.
+
+Optional editor companion: [live authoring demo](https://rkablehl.github.io/thrive-widgets/editor/0.1.0/) and [installation instructions](docs/EDITOR-COMPANION.md). Run `npm run build:editor` to build the unpacked staff extension and its ZIP. Native editor installation and integration testing require a user-installed extension.

@@ -1,0 +1,14 @@
+{
+  "editorVersion": "0.1.0",
+  "widgetVersion": "0.4.1",
+  "files": {
+    "editor/companion.js": "0ec6a8c65626d54a412890d29e077f46f14cc1dcb22839fa97a0d984ad3b13d5",
+    "editor/companion.css": "45ff402fd51645c88ce3e64e6ad53bd0f2c6d2401612416584876b6ff8dc0ede",
+    "editor/activate.js": "1d7077ae9f793b712704a8949d231994d25d60fc86e64b3db6a83a739325c382",
+    "assets/loader.js": "a2f6d469bf5c6ddb3bb437a5e60abf38962dbc62e70e36d1926aa5fc55097d66",
+    "assets/widgets/accordion.js": "a19ec600a7e6fe1b7ac50fc5f9193d598f97ca68e346b3a0ef9d0e6fdccc58de",
+    "assets/widgets/accordion.css": "af15a23c085200fcaf7bb41987ff97e7dc3b8642dfc324a7dd855bb14af94be2",
+    "assets/widgets/resources.js": "329d40e2d2bd2d792676c2ecdb62bc097924bf7a7d491b840e6e9b52ad203843",
+    "assets/widgets/resources.css": "e1a3253e60a3e526aeaf887eb9af337030c82b5d21c6d52dc65c25043180d937"
+  }
+}
