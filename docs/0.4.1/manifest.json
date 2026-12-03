@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "runtime",
+  "version": "0.4.1",
+  "wdsRequired": false,
+  "files": {
+    "body-top-inline.js": {
+      "bytes": 34677,
+      "sha256": "4914d9047a5b7ff07864403bd6e7c48c8459e3e9ebacfb43d4683e8fd78b9cca"
+    },
+    "components.json": {
+      "bytes": 1366,
+      "sha256": "c332727870acc10ee83ceb7aa9af3e2115b624c4374f1d40229695513dbc55c9"
+    },
+    "examples/accordion-content.html": {
+      "bytes": 487,
+      "sha256": "f6ea75bf5cac2d8deda7c86f1de024a303ab6a97ea23e27cae1e7628af966fbc"
+    },
+    "examples/resource-library-content.html": {
+      "bytes": 150,
+      "sha256": "f8d96d47645d07a5ec4c605533e94620a86aa168d16c794940f28c845ff38b2f"
+    },
+    "INSTALLATION.md": {
+      "bytes": 5972,
+      "sha256": "bdd37169c5e95f518c006f36e9ee527b702de5a945a97a74d98b55d3ecb3de1c"
+    },
+    "loader.js": {
+      "bytes": 4573,
+      "sha256": "a2f6d469bf5c6ddb3bb437a5e60abf38962dbc62e70e36d1926aa5fc55097d66"
+    },
+    "widgets/accordion.css": {
+      "bytes": 1436,
+      "sha256": "af15a23c085200fcaf7bb41987ff97e7dc3b8642dfc324a7dd855bb14af94be2"
+    },
+    "widgets/accordion.js": {
+      "bytes": 2286,
+      "sha256": "a19ec600a7e6fe1b7ac50fc5f9193d598f97ca68e346b3a0ef9d0e6fdccc58de"
+    },
+    "widgets/resources.css": {
+      "bytes": 9626,
+      "sha256": "e1a3253e60a3e526aeaf887eb9af337030c82b5d21c6d52dc65c25043180d937"
+    },
+    "widgets/resources.js": {
+      "bytes": 16499,
+      "sha256": "329d40e2d2bd2d792676c2ecdb62bc097924bf7a7d491b840e6e9b52ad203843"
+    }
+  }
+}

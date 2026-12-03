@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "0.4.1",
+  "loader": "loader.js",
+  "wdsRequired": false,
+  "components": [
+    {
+      "id": "resources",
+      "name": "Resource library",
+      "wrapperClass": "ds-resource-library",
+      "javascript": "widgets/resources.js",
+      "stylesheet": "widgets/resources.css",
+      "example": "examples/resource-library-content.html",
+      "authoring": "One native HTML item containing a fallback paragraph; section title in a separate item.",
+      "configuration": "Wrapper only. Scope, page size and copy are source defaults; no data-attribute configuration API.",
+      "data": {"method": "GET", "path": "/higherlogic/ui/mvc/common/facetedsearch/searchpartial", "session": "current visitor, same-origin", "scope": "all account-visible tenant libraries", "recordsPerPage": 12, "contract": "internal HTML partial, English count parser"}
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "wrapperClass": "ds-accordion",
+      "javascript": "widgets/accordion.js",
+      "stylesheet": "widgets/accordion.css",
+      "example": "examples/accordion-content.html",
+      "authoring": "Plain heading/answer groups inside native HtmlContent; first h2-h6 level defines question boundaries.",
+      "configuration": "Independent native disclosures; no exclusive-open option.",
+      "data": null
+    }
+  ]
+}

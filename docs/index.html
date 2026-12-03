@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thrive widgets</title>
+  <style>
+    :root{font:17px/1.6 system-ui,sans-serif;color:#263141;background:#fff}body{margin:0}main{max-width:850px;padding:48px 24px;margin:auto}h1{line-height:1.15}h2{margin-top:36px}a{color:#164fa0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f7;padding:20px;border-radius:6px;font-size:14px}li{margin-bottom:10px}.muted{color:#536173}code{font-size:.92em}a:focus-visible{outline:3px solid #164fa0;outline-offset:4px}
+  </style>
+</head>
+<body><main>
+  <h1>Thrive widgets</h1>
+  <p>Reusable resource library and accordion components for Higher Logic Thrive. One shared loader, ordinary editable content, and site variables. No WDS runtime required.</p>
+  <h2>Release 0.4.1</h2>
+  <ul>
+    <li><a href="0.4.1/loader.js">Shared loader</a></li>
+    <li><a href="0.4.1/components.json">Component catalog</a></li>
+    <li><a href="0.4.1/manifest.json">File manifest</a></li>
+    <li><a href="https://github.com/rkableHL/thrive-widgets">Source and installation guide</a></li>
+  </ul>
+  <h2>Install the shared loader</h2>
+  <p>Add this JavaScript once to the microsite’s consolidated Body Top Content JavaScript item. Keep the version in the URL fixed until you choose to upgrade.</p>
+  <pre><code>(function () {
+  var script = document.createElement('script');
+  script.src = 'https://rkablehl.github.io/thrive-widgets/0.4.1/loader.js';
+  script.async = true;
+  document.head.appendChild(script);
+})();</code></pre>
+  <h2>Place a component</h2>
+  <ul>
+    <li><strong>Resource library:</strong> assign <code>ds-resource-library</code> in a native HTML item’s CSS Wrapper Class Name field, and use <a href="0.4.1/examples/resource-library-content.html">a plain fallback paragraph</a> as its editable content.</li>
+    <li><strong>Accordion:</strong> assign <code>ds-accordion</code> in the wrapper field and add <a href="0.4.1/examples/accordion-content.html">ordinary question headings and answers</a>.</li>
+  </ul>
+  <p class="muted">The loader downloads component scripts and styles only where a matching wrapper exists. Resource data is requested from the visitor’s current Thrive site and session.</p>
+</main></body>
+</html>

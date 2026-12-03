@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thrive Widget Builder"
+  short_description: "Build and package reusable standalone Thrive widgets"
+  default_prompt: "Use $thrive-widget-builder to build or install a reusable Thrive widget with editable content and site variables."

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Services widget library</title>
+  <style>body{font:18px/1.6 system-ui,sans-serif;color:#202b38;background:#f6f8fa;margin:0}main{max-width:800px;margin:auto;padding:40px 20px}section{background:white;padding:24px;border:1px solid #dce1e6;border-radius:12px;margin-block:24px}h1{line-height:1.2}button{font:inherit;padding:8px 16px}code{font-size:.9em}</style>
+  <script defer src="/dist/0.4.1/loader.js"></script>
+</head>
+<body><main>
+  <h1>One loader. Editable content.</h1>
+  <p>The outer CMS wrapper carries <code>ds-accordion</code>. The HTML content contains only headings and body copy.</p>
+  <section><h2>Frequently asked questions</h2><div class="ds-accordion"><div class="HtmlContent">
+    <p>This introduction stays visible above the questions.</p>
+    <h3>Can a client edit the content?</h3><p>Yes. Each heading begins a question. The paragraphs, links and images after it become the answer.</p>
+    <h3>Does it support keyboard use?</h3><p>Tab to a question and use Enter or Space to toggle it. Links remain ordinary links.</p>
+  </div></div></section>
+  <section><h2>Another instance</h2><div class="ds-accordion"><div class="HtmlContent"><h3>Is the widget loaded again?</h3><p>No. The script and stylesheet are each requested once for all instances.</p></div></div></section>
+  <button type="button" id="add">Add late-loaded widget</button>
+  <div id="late"></div>
+  <script>document.querySelector('#add').addEventListener('click',function(){var section=document.createElement('section');section.innerHTML='<h2>Late-loaded instance</h2><div class="ds-accordion"><div class="HtmlContent"><h3>Was this added after page load?</h3><p>Yes. The loader discovers new widget wrappers automatically.</p></div></div>';document.querySelector('#late').append(section);});</script>
+</main></body></html>

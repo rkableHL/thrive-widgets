@@ -1,0 +1,2 @@
+# Preserve exact release/source bytes used by the package SHA256 manifests.
+* -text
